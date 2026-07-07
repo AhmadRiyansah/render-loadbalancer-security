@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: loadbalancer-instance-1
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: INSTANCE_ID
+        value: instance-1-jakarta
+
+  - type: web
+    name: loadbalancer-instance-2
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: INSTANCE_ID
+        value: instance-2-singapore
+
+  - type: web
+    name: loadbalancer-instance-3
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: INSTANCE_ID
+        value: instance-3-frankfurt
