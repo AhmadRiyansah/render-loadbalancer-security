@@ -1,18 +1,14 @@
 const express = require('express');
 const os = require('os');
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 const INSTANCE_ID = process.env.INSTANCE_ID || os.hostname();
-
 let requestCount = 0;
 const startTime = Date.now();
-
 app.use((req, res, next) => {
   requestCount++;
   next();
 });
-
 app.get('/', (req, res) => {
   const uptimeSeconds = Math.floor((Date.now() - startTime) / 1000);
   res.send(`
@@ -38,11 +34,9 @@ app.get('/', (req, res) => {
     </html>
   `);
 });
-
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok', instance: INSTANCE_ID });
 });
-
 app.get('/api/info', (req, res) => {
   const uptimeSeconds = Math.floor((Date.now() - startTime) / 1000);
   res.json({
@@ -53,6 +47,12 @@ app.get('/api/info', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} - Instance: ${INSTANCE_ID}`);
-});
+// Untuk local development (npm start tetap bisa jalan seperti biasa)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} - Instance: ${INSTANCE_ID}`);
+  });
+}
+
+// Export untuk Vercel serverless function
+module.exports = app;
